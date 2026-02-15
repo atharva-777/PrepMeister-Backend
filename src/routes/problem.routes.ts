@@ -3,10 +3,13 @@ import { ProblemController } from "../controllers";
 
 const problemRouter = Router();
 
-problemRouter.route("/getAllProblems").post(ProblemController.getAllProblems);
+// GET all problems with optional limit parameter
+problemRouter.route("/").get(ProblemController.getAllProblems);
 
-problemRouter.route("/getProblem").post(ProblemController.getProblem);
+// GET a specific problem by slug
+problemRouter.route("/:slug").get(ProblemController.getProblem);
 
-problemRouter.route("/postProblem").post(ProblemController.postProblem);
+// POST - create a new problem (protected - admin only)
+problemRouter.route("/").post(ProblemController.postProblem);
 
 export default problemRouter;

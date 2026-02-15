@@ -11,9 +11,9 @@ const io = new Server(server, {
   pingTimeout: 60000,
   pingInterval: 5000,
   cors: {
-    origin: process.env.CLIENT_URL,
+    origin: process.env.SOCKET_IO_CORS_ORIGIN || process.env.CORS_ORIGIN || 'http://localhost:3000',
     methods: ["GET", "POST"],
-    // credentials: true,
+    credentials: true,
   },
   transports: ["websocket", "polling"],
   allowEIO3: true,

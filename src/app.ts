@@ -7,7 +7,7 @@ import express, {
 } from "express";
 import dotenv from "dotenv";
 import cors from "cors";
-import { backendRouter, problemRouter, submissionRouter, chatRouter, messageRouter } from "./routes";
+import { backendRouter, problemRouter, submissionRouter, chatRouter, messageRouter, userRouter } from "./routes";
 import errorHandler from "./middlewares/error_handler";
 import { connectToDB } from "./db/dbConfig";
 import path from "path";
@@ -18,7 +18,7 @@ class App {
   public readonly app: Express;
   constructor() {
     this.app = express();
-    dotenv.config({ path: path.resolve(__dirname, "./.env") });
+    dotenv.config({ path: path.resolve(__dirname, "../.env") });
     connectToDB();
     // this.routes();
     // this.app.use(path.resolve(__dirname));
@@ -26,6 +26,7 @@ class App {
     this.app.use(express.json());
     this.app.use(cors(corsOptions));
     this.app.use('/',backendRouter);
+    this.app.use("/api/users", userRouter);
     this.app.use("/api/v1/problems", problemRouter);
     this.app.use("/api/v1/submissions", submissionRouter);
     this.app.use('/api/v1/chats',chatRouter);
