@@ -116,6 +116,69 @@ class UserController {
       return res.status(500).json({ error: error.message || "Internal server error" });
     }
   }
+
+  // Get solved problems by email
+  static async getSolvedProblems(req: any, res: any) {
+    try {
+      const { email } = req.params;
+      
+      if (!email) {
+        return res.status(400).json({ error: "Email is required" });
+      }
+
+      const userDoc = await user.findOne({ email }).select("solved");
+      
+      if (!userDoc) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      return res.status(200).json({ solved: userDoc.solved || [] });
+    } catch (error: any) {
+      console.error("Get solved problems error:", error);
+      return res.status(500).json({ error: error.message || "Internal server error" });
+    }
+  }
+
+  // Update solved problems by email
+  static async updateSolvedProblems(req: any, res: any) {
+    try {
+      const { email } = req.params;
+      const { problemId } = req.body;
+      
+      if (!email) {
+        return res.status(400).json({ error: "Email is required" });
+      }
+
+      if (!problemId && problemId !== 0) {
+        return res.status(400).json({ error: "Problem ID is required" });
+      }
+
+      const userDoc = await user.findOne({ email });
+      
+      if (!userDoc) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      // Initialize solved array if it doesn't exist
+      if (!userDoc.solved) {
+        userDoc.solved = [];
+      }
+
+      // Add problemId if not already in the array
+      if (!userDoc.solved.includes(problemId)) {
+        userDoc.solved.push(problemId);
+        await userDoc.save();
+      }
+
+      return res.status(200).json({ 
+        message: "Solved problems updated successfully",
+        solved: userDoc.solved 
+      });
+    } catch (error: any) {
+      console.error("Update solved problems error:", error);
+      return res.status(500).json({ error: error.message || "Internal server error" });
+    }
+  }
 }
 
 const fetchAllUsers = async () => {
