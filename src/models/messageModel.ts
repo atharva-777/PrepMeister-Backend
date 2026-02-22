@@ -1,12 +1,11 @@
 import mongoose from "mongoose";
-import Chat from "./chatModel";
-import user from "./userModel";
 
 const MessageSchema = new mongoose.Schema(
   {
     chat: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Chat",
+      ref: "chats",
+      required: true,
     },
     createTime: {
       type: Date,
@@ -15,7 +14,8 @@ const MessageSchema = new mongoose.Schema(
     },
     from: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "user",
+      ref: "users",
+      required: true,
     },
     to: {
       type: String,
@@ -32,7 +32,7 @@ const MessageSchema = new mongoose.Schema(
     },
     deleted: {
       type: Boolean,
-      default: true,
+      default: false,
     },
   },
   { timestamps: true }
